@@ -1,4 +1,5 @@
 import csv
+import matplotlib as plt
 
 def main():
     print("Descripcion del programa")
@@ -28,13 +29,25 @@ def filtrar_lows(mat): #para quitar los datos que tengan low
     for lista in mat:
         if lista[13] != "Low":
             matriz.append(lista)
-    return matriz        
+    return matriz
+    
+    for lista in mat:
+        if lista[13] != "Low":
+            matriz.append(lista)
+    return matriz
 
 def imprime_matriz(mat):
     for lista in mat:
         for dato in lista:
             print(dato, end="\t")
         print()
+        
+def llenar_lista(mat, x): #x para la columna que se quiere llenar
+    lista=[]
+    for i in range(1,len(mat)):
+        dato = mat[i][x] #1. velocidad 4. aceleracion
+        lista.append(dato)
+    return lista
 
 def menu():
     op = int(input("""
@@ -47,6 +60,36 @@ MENÚ DE OPCIONES
 5. Salir
 Selecciones la opción (1-5): """)) #Para el menu desplegable
     return op
+
+def filtrar_accidentes(m,op):
+    match op:
+        case 1:
+            accidente = "sparse_traffic"
+        case 2:
+            accidente = "dense_traffic"
+        case 3:
+            accidente = "accident"
+        case 4:
+            accidente = "fire"
+    matriz = []
+    for lista in m:
+        if lista[12] == accidente: #esto crea una matriz que en resumen solo tiene los datos con ese accidente
+            matriz.append(lista)
+    return matriz
+    
+
+def menu_accidentes(m):
+    op = int(input("""MENÚ DE EVENTO
+—-----------------------------------------
+1. Tráfico esparcido
+2. Tráfico pesado
+3. Accidentes de choques
+4. Accidentes de fuego
+Selecciones la opción de la cual desea saber las métricas: """))
+    matriz = filtrar_accidentes(m,op)
+    vel_accidente = llenar_lista(matriz, 1)
+    acel_accidente = llenar_lista(matriz, 4)
+    
 
 def repetir_menu(mat):
     op = menu()
