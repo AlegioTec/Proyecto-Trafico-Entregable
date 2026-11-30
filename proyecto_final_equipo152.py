@@ -3,18 +3,25 @@ import csv
 def main():
     print("Descripcion del programa")
     matriz_strings = leer_archivo()
+    if matriz_strings == None: #Si no se encontró la matriz, leer_archivo() va a devolver none, entonces si matriz_stings == None se termina el programa
+        print("Saliendo del programa porque no se encontró el archivo...")
+        return
     matriz_bien = convertir_matriz(matriz_strings)
     matriz_filtrada = filtrar_lows(matriz_bien)
     repetir_menu(matriz_filtrada)
     imprime_matriz(matriz_filtrada) #nomas para checar si se hizo bien la matriz, despues la quitamos
 
 def leer_archivo(): #aqui nomas faltaria lo de que si no encuentra el archivo imprima que no se encontró el archivo, pero no supe como se hace eso. Creo que es con try
-    with open("Traffic_AIGC_VehicleID_Dataset.csv", "r") as archivo:
-        reader = csv.reader(archivo)
-        matriz = []
-        for fila in reader:
-            matriz.append(fila)
-        return matriz
+    try:
+        with open("Traffic_AIGC_VehicleID_Dataset.csv", "r") as archivo:
+            reader = csv.reader(archivo)
+            matriz = []
+            for fila in reader:
+                matriz.append(fila)
+            return matriz
+    except FileNotFoundError: #si no se encontró el archivo decirle al usuario y regresar None a main()
+        print("No se encontró el archivo")
+        return
 
 def convertir_matriz(mat):
     for i in range(1, len(mat)):
