@@ -1,6 +1,40 @@
+import csv
+
 def main():
     print("Descripcion del programa")
-    repetir_menu()
+    matriz_strings = leer_archivo()
+    matriz_bien = convertir_matriz(matriz_strings)
+    matriz_filtrada = filtrar_lows(matriz_bien)
+    repetir_menu(matriz_filtrada)
+    imprime_matriz(matriz_filtrada) #nomas para checar si se hizo bien la matriz, despues la quitamos
+
+def leer_archivo(): #aqui nomas faltaria lo de que si no encuentra el archivo imprima que no se encontró el archivo, pero no supe como se hace eso. Creo que es con try
+    with open("Traffic_AIGC_VehicleID_Dataset.csv", "r") as archivo:
+        reader = csv.reader(archivo)
+        matriz = []
+        for fila in reader:
+            matriz.append(fila)
+        return matriz
+
+def convertir_matriz(mat):
+    for i in range(1, len(mat)):
+        for j in range(len(mat[0])):
+            if j in [1,2,3,4,5,6,7,8,9]:
+                mat[i][j] = float(mat[i][j])
+    return mat
+
+def filtrar_lows(mat): #para quitar los datos que tengan low
+    matriz = [] #cree una nueva matriz para poner todos los datos que no son low
+    for lista in mat:
+        if lista[13] != "Low":
+            matriz.append(lista)
+    return matriz        
+
+def imprime_matriz(mat):
+    for lista in mat:
+        for dato in lista:
+            print(dato, end="\t")
+        print()
 
 def menu():
     op = int(input("""
@@ -14,21 +48,21 @@ MENÚ DE OPCIONES
 Selecciones la opción (1-5): """)) #Para el menu desplegable
     return op
 
-def repetir_menu():
+def repetir_menu(mat):
     op = menu()
     while True:
         match op:
             case 1:
-                datos_generados() #nombre de las funciones que vamos a utilizar, creo que como parametro deben de recibir una matriz para tenerlo en cuenta
+                datos_generados(mat) #nombre de las funciones que vamos a utilizar, creo que como parametro deben de recibir una matriz para tenerlo en cuenta
                 op = menu()
             case 2:
-                velocidades_y_aceleraciones()
+                velocidades_y_aceleraciones(mat)
                 op = menu()
             case 3:
-                incidencia_por_clima()
+                incidencia_por_clima(mat)
                 op = menu()
             case 4:
-                visibilidad_por_accidente()
+                visibilidad_por_accidente(mat)
                 op = menu()
             case 5:
                 print("Saliendo del programa...")
@@ -37,13 +71,13 @@ def repetir_menu():
                 op = int(input("ERROR: Opcion invalida. Ingrese un numero valido del 1 al 5: "))
                 
             
-def datos_generados():
+def datos_generados(mat):
     print("Descripcion 1")
-def velocidades_y_aceleraciones():
+def velocidades_y_aceleraciones(mat):
     print("Descripcion 2")
-def incidencia_por_clima():
+def incidencia_por_clima(mat):
     print("Descripcion 3")
-def visibilidad_por_accidente():
+def visibilidad_por_accidente(mat):
     print("Descripcion 4")
 
 main()
