@@ -209,4 +209,6 @@ PROMEDIO DE VISIBILIDAD POR EVENTO
 {resultados[2]}
 {resultados[3]}""")
 
+
+
 main()
