@@ -117,7 +117,7 @@ def repetir_menu(sparse, dense, accident, fire, descartados): #Dependiendo de la
                 print("Saliendo del programa…")
                 break
             case _:
-                op = int(input("ERROR: Opcion invalida. Ingrese un numero valido del 1 al 5: "))
+                print("ERROR: Opcion invalida. Ingrese un número válido del 1 al 5. ")
         op = menu()
             
 
