@@ -1,7 +1,14 @@
+"""
+Hecho por:
+Darell Alejandro Gonzalez Castro
+Juan Jose Chavez Gutierrez
+Alejandro Jimenez Chavez
+"""
+
 import csv
 import matplotlib.pyplot as plt
 
-def main():
+def main(): #Juanjo
     print("Este programa convierte la información de una base de datos en formato csv a matrices para analizar los datos de tráficos y poderlos procesar para ayudar a la prevención de accidentes.")
     matriz_strings = leer_archivo()
     if matriz_strings == None: #Si no se encontró la matriz, leer_archivo() va a devolver none, entonces si matriz_strings == None se termina el programa
@@ -13,6 +20,7 @@ def main():
     #imprime_matriz(matriz_bien)
 
 def leer_archivo(): #Guardar los datos del archivo en una matriz
+    #Alex
     try:
         with open("Traffic_AIGC_VehicleID_Dataset.csv", "r") as archivo:
             reader = csv.reader(archivo)
@@ -25,6 +33,7 @@ def leer_archivo(): #Guardar los datos del archivo en una matriz
         return
 
 def convertir_matriz(mat): #convertir los datos númericos a float
+    #Alex
     for i in range(1, len(mat)):
         for j in range(len(mat[0])):
             if j in [1,2,3,4,5,6,7,8,9]:
@@ -32,6 +41,7 @@ def convertir_matriz(mat): #convertir los datos númericos a float
     return mat
 
 def clasificar_datos(mat): #Separar la matriz con todos los datos en cuatro matrices, una por tipo de evento. Se descartan las lecturas de baja resolución
+    #Darell
     sparse_traffic = []
     dense_traffic = []
     accident = []
@@ -67,6 +77,7 @@ def imprime_matriz(mat):
 """
 
 def menu(): #Desplegar el menú y pedirle al usuario que seleccione una opción
+    #Alex
     op = int(input("""
 MENÚ DE OPCIONES
 —----------------------------------------------
@@ -79,6 +90,7 @@ Selecciones la opción (1-5): """))
     return op
     
 def menu_evento(sparse, dense, accident, fire): #El usuario elige que tipo de evento quiere consultar
+    #Darell
     op = int(input("""
 MENÚ DE EVENTO
 —-----------------------------------------
@@ -102,6 +114,7 @@ Selecciones la opción de la cual desea saber las métricas: """))
         return fire, "accidentes de fuego", "fire"
         
 def repetir_menu(sparse, dense, accident, fire, descartados): #Dependiendo de la opción que seleccione el usuario se ejecuta una función diferente, se repite hasta que el usuario escriba 5
+    #Alex
     op = menu()
     while True:
         match op:
@@ -122,6 +135,7 @@ def repetir_menu(sparse, dense, accident, fire, descartados): #Dependiendo de la
             
 
 def datos_generados(sparse, dense, accident, fire, descartados): #Imprime cuantos eventos pasaron por cada tipo y cuantas lecturas fueron descartadas
+    #Darell
     print(f"""
 RESUMEN
 —-------------------------------------------------------
@@ -132,6 +146,7 @@ Accidentes de fuego: {len(fire)} eventos
 Datos descartados: {descartados}""")
 
 def velocidades_y_aceleraciones(sparse, dense, accident, fire): #Calcula velocidades y aceleraciones mínimas, máximas y promedio
+    #Juanjo
     matriz_evento, nombre_esp, _ = menu_evento(sparse, dense, accident, fire)
     
     velocidades = []
@@ -154,6 +169,7 @@ máxima: {max(aceleraciones):.2f}
 promedio: {sum(aceleraciones)/len(aceleraciones):.2f}""")
 
 def incidencia_por_clima(sparse, dense, accident, fire): #Calcula cuantos incidentes por tipo de evento ocurrieron en qué clima
+    #Juanjo
     matriz_evento, nombre_esp, nombre_eng = menu_evento(sparse, dense, accident, fire)
     
     #Se crea un contador por cada tipo de clima, todos empiezan en 0
@@ -186,6 +202,7 @@ Rainy: {rainy} eventos""")
     plt.show()
 
 def visibilidad_por_accidente(sparse, dense, accident, fire): #Calcula el promedio del indice de visibilidad de los 4 tipos de eventos
+    #Alex
     categorias = [
         ("Tráfico esparcido", sparse),
         ("Tráfico pesado", dense),
@@ -208,7 +225,5 @@ PROMEDIO DE VISIBILIDAD POR EVENTO
 {resultados[1]}
 {resultados[2]}
 {resultados[3]}""")
-
-
 
 main()
