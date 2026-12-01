@@ -212,7 +212,3 @@ PROMEDIO DE VISIBILIDAD POR EVENTO
 
 
 main()
-
-
-
-main()
